@@ -19,6 +19,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Close the menu with Escape and return focus to the toggle
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navLinks && navLinks.classList.contains("active")) {
+      navLinks.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      menuToggle.focus();
+    }
+  });
+
   const year = document.querySelector("#current-year");
   if (year) year.textContent = new Date().getFullYear();
 });
